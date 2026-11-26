@@ -1,0 +1,12 @@
+PowerfulNumbers (standalone package)
+Copyright 2026 Sky (GitHub: ChironTheCentaur)
+
+The original work in this package (PowerfulFC/, LeanClassics/, PowerfulNumbers.lean, check.py, AxiomAudit.lean,
+PlantedSorry.lean, controls/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The statement of `asymptotic_erdos_szekeres` and the definitions `Q`, `A`, `B` and `Nat.Full` / `Nat.Powerful`
+(PowerfulFC/Defs.lean, PowerfulFC/Main.lean) are copied verbatim from google-deepmind/formal-conjectures
+(FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean and FormalConjecturesForMathlib/Data/Nat/Full.lean,
+commit ea8e3e19), Copyright The Formal Conjectures Authors, licensed under the Apache License, Version 2.0.
+
+Mathlib and the Lean toolchain packages are fetched at build time and are not included.
