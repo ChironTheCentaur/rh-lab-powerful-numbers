@@ -8,6 +8,7 @@ Compares, after whitespace normalisation,
   * `Nat.Full` and `Nat.Powerful` (PowerfulFC/Defs.lean vs FormalConjecturesForMathlib/Data/Nat/Full.lean),
   * `Q`, `A`, `B` and the statement of `asymptotic_erdos_szekeres` (PowerfulFC/Main.lean vs
     FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean; no rename is needed),
+  * the statement of `asymptotic_bateman_grosswald` (PowerfulFC/BatemanGrosswald.lean vs the same FC file),
   * that both statement files open the same namespaces (`open Filter Asymptotics Real`).
 Exit 0 iff every item is equal. --self-test mutates one token in each of our items and requires each mutation to be
 reported (set comparison of the failing items against the mutated ones).
@@ -17,6 +18,7 @@ import pathlib, re, subprocess, sys
 PIN = "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
 HERE = pathlib.Path(__file__).resolve().parent.parent
 MAIN = ("PowerfulFC/Main.lean", "FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean")
+BG = ("PowerfulFC/BatemanGrosswald.lean", "FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean")
 DEFS = ("PowerfulFC/Defs.lean", "FormalConjecturesForMathlib/Data/Nat/Full.lean")
 
 ITEMS = [  # (name, files, keyword, statement_only, mutation (old, new) inside our item)
@@ -27,6 +29,8 @@ ITEMS = [  # (name, files, keyword, statement_only, mutation (old, new) inside o
     ("B", MAIN, "noncomputable abbrev B", False, ("(2 / 3)", "(1 / 3)")),
     ("erdos_szekeres", MAIN, "theorem asymptotic_erdos_szekeres", True, ("(1 : ℝ) / 3", "(1 : ℝ) / 4")),
     ("open_namespaces", MAIN, "open Filter Asymptotics Real", False, ("Real", "NNReal")),
+    ("bateman_grosswald", BG, "theorem asymptotic_bateman_grosswald", True, ("(1 : ℝ) / 6", "(1 : ℝ) / 7")),
+    ("bg_open_namespaces", BG, "open Filter Asymptotics Real", False, ("Real", "NNReal")),
 ]
 
 
@@ -69,8 +73,8 @@ def main():
     if head != PIN:
         print(f"FAIL: formal-conjectures checkout is at {head}, want {PIN}")
         return 1
-    fc = {f: (fcdir / f).read_text() for f in (MAIN[1], DEFS[1])}
-    ours = {f: (HERE / f).read_text() for f in (MAIN[0], DEFS[0])}
+    fc = {f: (fcdir / f).read_text() for f in (MAIN[1], DEFS[1], BG[1])}
+    ours = {f: (HERE / f).read_text() for f in (MAIN[0], DEFS[0], BG[0])}
     bad = compare(ours, fc)
     if "--self-test" in sys.argv:
         caught = set()

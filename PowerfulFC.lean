@@ -3,3 +3,8 @@ import PowerfulFC.Decomp
 import PowerfulFC.Count
 import PowerfulFC.Analytic
 import PowerfulFC.Main
+import PowerfulFC.ZetaPartial
+import PowerfulFC.Hyperbola
+import PowerfulFC.PsiSum
+import PowerfulFC.Dyadic
+import PowerfulFC.BatemanGrosswald
