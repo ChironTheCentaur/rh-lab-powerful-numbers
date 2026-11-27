@@ -8,3 +8,6 @@ import PowerfulFC.Hyperbola
 import PowerfulFC.PsiSum
 import PowerfulFC.Dyadic
 import PowerfulFC.BatemanGrosswald
+import PowerfulFC.LargeD
+import PowerfulFC.MoebiusTail
+import PowerfulFC.ErrorTerm
