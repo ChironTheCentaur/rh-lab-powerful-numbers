@@ -1,4 +1,9 @@
-import PowerfulNumbers
+module
+
+public import PowerfulNumbers
+
+
+@[expose] public section
 
 #print axioms PowerfulFC.powerful_sq_mul_cube
 #print axioms PowerfulFC.factorization_sq_mul_sqfree

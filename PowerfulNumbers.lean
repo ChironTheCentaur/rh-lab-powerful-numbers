@@ -1,1 +1,4 @@
-import PowerfulFC
+module
+
+public import PowerfulFC
+

@@ -1,4 +1,8 @@
-import LeanClassics.VanDerCorput
+module
+
+public import LeanClassics.VanDerCorput
+
+
 
 /-!
 # Van der Corput estimates, rung V2: the second-derivative test
@@ -21,6 +25,8 @@ by at least `λ` per step and the part spans less than `2δ`), and is bounded tr
 (`kusmin_landau_inv`) bounds it by `1/δ`. Taking `δ = √λ` (when `λ ≤ 1/4`; otherwise the trivial bound `N`
 already suffices, as `α ≥ 1`) gives the stated form.
 -/
+
+@[expose] public section
 
 namespace LeanClassics.VanDerCorput
 

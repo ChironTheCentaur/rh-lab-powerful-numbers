@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # `Nat.Full` and `Nat.Powerful`, copied from formal-conjectures
@@ -7,6 +11,8 @@ Verbatim from google-deepmind/formal-conjectures `FormalConjecturesForMathlib/Da
 (commit `ea8e3e19`): the definitions and their `Decidable` instances only. formal-conjectures is on another toolchain and cannot be imported,
 so the statement is checked by text (`controls/powerful_fc_fidelity.py`).
 -/
+
+@[expose] public section
 
 namespace Nat
 

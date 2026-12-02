@@ -1,4 +1,8 @@
-import PowerfulFC.Count
+module
+
+public import PowerfulFC.Count
+
+
 
 /-!
 # The two real estimates behind Erdős–Szekeres
@@ -7,6 +11,8 @@ import PowerfulFC.Count
 * `tail_le`: `∑_{b > K} g(b) ≤ 2 / √K` for `0 ≤ g(b) ≤ 1 / (b √b)` and `K ≥ 1`, by telescoping
   `1 / ((m+1) √(m+1)) ≤ 2 (1/√m − 1/√(m+1))`.
 -/
+
+@[expose] public section
 
 open Finset Real
 

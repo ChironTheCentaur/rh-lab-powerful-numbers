@@ -1,5 +1,9 @@
-import PowerfulFC.Analytic
-import LeanClassics.SquarefreeLSeries
+module
+
+public import PowerfulFC.Analytic
+public import LeanClassics.SquarefreeLSeries
+
+
 
 /-!
 # Erdős–Szekeres: `Q(x) = (ζ(3/2)/ζ(3)) x^{1/2} + O(x^{1/3})`, in formal-conjectures' wording
@@ -14,6 +18,8 @@ Proof. Every powerful `n ≥ 1` is `a² b³` with `b` squarefree, uniquely (`Pow
 `|Q(x) − √x ∑_b μ²(b) b^{-3/2}| ≤ 5 x^{1/3}` for `x ≥ 1`. Finally `∑ μ²(b) b^{-3/2} = ζ(3/2)/ζ(3)`
 (`LeanClassics.SquarefreeLSeries.LSeries_moebius_sq` at `s = 3/2`).
 -/
+
+@[expose] public section
 
 open Filter Asymptotics Real
 

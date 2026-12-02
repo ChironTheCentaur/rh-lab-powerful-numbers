@@ -1,5 +1,9 @@
-import PowerfulFC.Hyperbola
-import LeanClassics.VanDerCorputSecond
+module
+
+public import PowerfulFC.Hyperbola
+public import LeanClassics.VanDerCorputSecond
+
+
 
 /-!
 # Rung BG2: the second-derivative bound for sums of the sawtooth `ψ`
@@ -25,6 +29,8 @@ Proof (no truncated Fourier series of `ψ` is needed).
 4. `‖S_h‖ ≤ 4α N √(hλ) + 7/√(hλ)` (`LeanClassics.VanDerCorput.van_der_corput_second` on `h f`), and the
    `h`-series is split at `H = ⌊1/Δ⌋`.
 -/
+
+@[expose] public section
 
 open Finset Real LeanClassics.VanDerCorput
 

@@ -1,8 +1,14 @@
-import PowerfulFC.Decomp
+module
+
+public import PowerfulFC.Decomp
+
+
 
 /-!
 # `#{n ≤ N powerful} = ∑_{b ≤ K squarefree} ⌊√(N / b³)⌋`
 -/
+
+@[expose] public section
 
 open Finset
 

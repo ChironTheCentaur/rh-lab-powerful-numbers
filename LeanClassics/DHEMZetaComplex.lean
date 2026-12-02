@@ -30,9 +30,15 @@ renamed to the LeanClassics module names, and API-drift fixes listed in DHEMZeta
     conjecture1_proved = False.  This is a classical analysis lemma (Euler-Maclaurin + identity
     theorem), NOT a proof of RH.
 -/
-import LeanClassics.DHEMZeta
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.Analytic.Uniqueness
+module
+
+public import Mathlib.Analysis.PSeriesComplex
+public import LeanClassics.DHEMZeta
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.Analysis.Analytic.Uniqueness
+
+
+@[expose] public section
 
 open MeasureTheory intervalIntegral Set Filter Topology Complex
 open scoped Real

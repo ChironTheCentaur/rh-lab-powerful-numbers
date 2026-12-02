@@ -1,5 +1,9 @@
-import LeanClassics.DHEMZetaTail
-import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+module
+
+public import LeanClassics.DHEMZetaTail
+public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+
+
 
 /-!
 # Partial sums of `n^{-s}` against `ζ(s)` in the strip, second order (rung BG0)
@@ -22,6 +26,8 @@ t^{−s−1}`, so moving from `M` down to `z ∈ [M − 1, M)` costs at most `(�
 theorem). The second order (the `ψ(z) z^{-s}` term) is what Bateman–Grosswald needs: a first-order
 `O(z^{-σ})` would leave an `O(y^{1/5})` error in each hyperbola count.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter
 open LeanClassics.DavenportHeilbronn.EM

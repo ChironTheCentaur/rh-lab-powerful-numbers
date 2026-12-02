@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Algebra.BigOperators.Field
+
+
 
 /-!
 # Van der Corput estimates, rung V1: the Kusmin–Landau first-derivative test
@@ -27,6 +32,8 @@ Abel summation gives `∑_{n ≤ L+1} zₙ = (1 + c_L) z_{L+1} − c₀ z₀ + �
 `‖c₀‖, ‖1 + c_L‖ ≤ 1/(2 sin πλ)`, and `cₙ − cₙ₊₁ = (i/2)(cot πδₙ₊₁ − cot πδₙ)` telescopes because `cot` is
 decreasing on `(0, π)`, to at most `cot πλ`. The total is `1/sin πλ + cot πλ = cot(πλ/2)`.
 -/
+
+@[expose] public section
 
 namespace LeanClassics.VanDerCorput
 

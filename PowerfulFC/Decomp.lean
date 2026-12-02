@@ -1,8 +1,14 @@
-import PowerfulFC.Defs
+module
+
+public import PowerfulFC.Defs
+
+
 
 /-!
 # Powerful numbers are exactly `a² b³` with `b` squarefree, uniquely
 -/
+
+@[expose] public section
 
 namespace PowerfulFC
 

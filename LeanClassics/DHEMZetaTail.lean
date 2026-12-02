@@ -46,8 +46,13 @@ renamed to the LeanClassics module names, and API-drift fixes listed in DHEMZeta
     conjecture1_proved = False.  This is a classical analysis lemma (Euler-Maclaurin tail bound),
     NOT a proof of RH.
 -/
-import LeanClassics.DHEMZeta
-import LeanClassics.DHEMZetaComplex
+module
+
+public import LeanClassics.DHEMZeta
+public import LeanClassics.DHEMZetaComplex
+
+
+@[expose] public section
 
 open MeasureTheory intervalIntegral Set Filter Topology Complex
 open scoped Real

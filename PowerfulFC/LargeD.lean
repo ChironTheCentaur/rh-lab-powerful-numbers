@@ -1,5 +1,9 @@
-import PowerfulFC.Hyperbola
-import LeanClassics.SquarefreeRH
+module
+
+public import PowerfulFC.Hyperbola
+public import LeanClassics.SquarefreeRH
+
+
 
 /-!
 # Error-term improvement, rung R1: the large-`d` part under a Mertens bound
@@ -19,6 +23,8 @@ With the elementary `∑_{a²b³ ≤ K} (a²b³)^{−θ} ≤ 3 K^{1/2−θ} / (1
 **Unconditional**: the Mertens bound is a hypothesis `hM`. Under RH it holds with `a = 1/2 + ε`
 (`LeanClassics.SquarefreeRH.exists_mert_le`), giving `N^{1/2} E^{−5/2+ε}`.
 -/
+
+@[expose] public section
 
 open Finset Real ArithmeticFunction
 open scoped ArithmeticFunction.Moebius

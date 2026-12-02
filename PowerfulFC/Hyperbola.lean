@@ -1,6 +1,10 @@
-import PowerfulFC.ZetaPartial
-import PowerfulFC.Main
-import LeanClassics.SquarefreeCount
+module
+
+public import PowerfulFC.ZetaPartial
+public import PowerfulFC.Main
+public import LeanClassics.SquarefreeCount
+
+
 
 /-!
 # Rung BG1: the hyperbola count of `a² b³ ≤ y`, and Möbius over sixth powers
@@ -17,6 +21,8 @@ import LeanClassics.SquarefreeCount
 3. `Q_eq_sum_moebius_S`: `#{n ≤ N powerful} = ∑_{d ≥ 1} μ(d) S(N / d⁶)` (from `card_powerful_eq_sum` and
    `μ²(b) = ∑_{d² ∣ b} μ(d)`, then `b = d² c`).
 -/
+
+@[expose] public section
 
 open Finset Real
 

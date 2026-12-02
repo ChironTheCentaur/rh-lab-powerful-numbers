@@ -48,12 +48,18 @@ renamed to the LeanClassics module names, and API-drift fixes listed in DHEMZeta
 
     conjecture1_proved = False.  This is NOT a proof of RH; it is a classical analysis lemma.
 -/
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Mathlib.Analysis.PSeries
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+
+@[expose] public section
 
 open MeasureTheory intervalIntegral Set Filter Topology
 open scoped Real

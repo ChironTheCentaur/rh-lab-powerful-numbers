@@ -1,5 +1,9 @@
-import PowerfulFC.BatemanGrosswald
-import LeanClassics.SquarefreeRH
+module
+
+public import PowerfulFC.BatemanGrosswald
+public import LeanClassics.SquarefreeRH
+
+
 
 /-!
 # Error-term improvement, rung R2: Möbius tails under a Mertens bound
@@ -20,6 +24,8 @@ for every partial sum, hence for the tsum.
 (`LeanClassics.SquarefreeRH.exists_mert_le`). The unconditional tails `BG4.tail_two`/`tail_three`
 (`D^{1−k}`) are not enough for R3.
 -/
+
+@[expose] public section
 
 open Finset Real ArithmeticFunction
 open scoped ArithmeticFunction.Moebius

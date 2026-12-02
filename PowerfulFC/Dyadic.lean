@@ -1,4 +1,8 @@
-import PowerfulFC.PsiSum
+module
+
+public import PowerfulFC.PsiSum
+
+
 
 /-!
 # Bateman–Grosswald rung BG3: dyadic bounds for the two ψ-sums
@@ -18,6 +22,8 @@ Method. Both summands are `ψ(A t^{-γ})` (`A = √y, γ = 3/2` and `A = y^{1/3}
 bounds are geometric in `k` (`geom_neg`, `geom_pos`). For `Ψ₁` the first exponent `-1/6` is negative, so the blocks
 start at `L = ⌊y^{1/7}⌋ + 1` and the first `⌊y^{1/7}⌋` terms are bounded trivially by `1/2` each.
 -/
+
+@[expose] public section
 
 open Finset Real
 

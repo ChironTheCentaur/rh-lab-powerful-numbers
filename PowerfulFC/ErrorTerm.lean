@@ -1,6 +1,10 @@
-import PowerfulFC.BatemanGrosswald
-import PowerfulFC.LargeD
-import PowerfulFC.MoebiusTail
+module
+
+public import PowerfulFC.BatemanGrosswald
+public import PowerfulFC.LargeD
+public import PowerfulFC.MoebiusTail
+
+
 
 /-!
 # Error-term improvement, rung R3: `Q(x) = A x^{1/2} + B x^{1/3} + O(x^{8/49})` under RH
@@ -26,6 +30,8 @@ Proof (assembly of BG4, R1, R2). Let `s = x^{1/7}`, `E = ⌊s⌋₊`, `N = ⌊x�
    turns them into `K x^{1/2+(a−3)/7}` and `K x^{1/3+(a−2)/7}`.
 4. `a ≤ 9/14` makes both exponents `≤ 8/49` (`1/2 + (9/14−3)/7 = 8/49`, `1/3 + (9/14−2)/7 = 41/294 < 8/49`; at `a = 3/5` they are `11/70` and `2/15`).
 -/
+
+@[expose] public section
 
 open Finset Real ArithmeticFunction
 open scoped ArithmeticFunction.Moebius

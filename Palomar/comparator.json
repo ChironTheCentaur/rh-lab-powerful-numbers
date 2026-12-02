@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "PowerfulNumbersDensity.asymptotic_erdos_szekeres",
+    "PowerfulNumbersDensity.asymptotic_bateman_grosswald",
+    "PowerfulNumbersDensity.error_term_improvement_of_RH"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

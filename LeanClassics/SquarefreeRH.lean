@@ -1,5 +1,9 @@
-import LeanClassics.SquarefreeCount
-import LeanClassics.MertensRH
+module
+
+public import LeanClassics.SquarefreeCount
+public import LeanClassics.MertensRH
+
+
 
 /-!
 # Under RH, `#{n ≤ N squarefree} = 6N/π² + O(N^{2/5 + ε})`
@@ -20,6 +24,8 @@ Proof. `Q(N) = ∑_{d ≤ √N} μ(d) ⌊N/d²⌋` (`SquarefreeCount.sum_moebius
   plus `SquarefreeCount.tail_le`, gives `≤ 2/k + 3 C y^{a−2}` for every `k ≥ y`, hence `≤ 3 C y^{a−2}`.
 With `y = ⌊N^{2/5}⌋`: `y + 6 C N y^{a−2} ≪ N^{2/5 + 2ε/5}`.
 -/
+
+@[expose] public section
 
 open Real Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius

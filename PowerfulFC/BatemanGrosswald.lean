@@ -1,4 +1,8 @@
-import PowerfulFC.Dyadic
+module
+
+public import PowerfulFC.Dyadic
+
+
 
 /-!
 # Bateman–Grosswald: `Q(x) = A x^{1/2} + B x^{1/3} + O(x^{1/6})`, in formal-conjectures' wording (rung BG4)
@@ -19,6 +23,8 @@ Proof (assembly of BG1-BG3).
    and the tails past `D` are `≤ 1/(2D²)` and `≤ 1/D` (`tail_bound`), so the main-term defects are
    `≤ |ζ(3/2)| √x/(2D²) ≤ 2|ζ(3/2)| x^{1/6}` and `≤ |ζ(2/3)| x^{1/3}/D ≤ 2|ζ(2/3)| x^{1/6}`.
 -/
+
+@[expose] public section
 
 open Finset Real
 
