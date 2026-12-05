@@ -4,12 +4,15 @@ project:
   name: 'Asymptotics of Powerful Numbers: Erdős–Szekeres, Bateman–Grosswald, and RH Error Improvement'
   description: 'Complete Lean 4 / Mathlib formalization of three asymptotic theorems for the counting
     function Q(x) of powerful (squarefull) integers up to x matching google-deepmind/formal-conjectures
-    (FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean): (1) Erdős and Szekeres''s (1935) unconditional
-    theorem Q(x) = (ζ(3/2)/ζ(3)) x^(1/2) + O(x^(1/3)); (2) Bateman and Grosswald''s (1958) unconditional
-    theorem Q(x) = A x^(1/2) + B x^(1/3) + O(x^(1/6)); and (3) an explicit conditional error-term improvement
-    Q(x) = A x^(1/2) + B x^(1/3) + O(x^(1/6 - δ)) (with δ = 1/294) assuming the Riemann Hypothesis, proved
-    via the RH Mertens bound for μ(n) and a hyperbolic/Dirichlet decomposition of powerful numbers n =
-    a² b³.'
+    (FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean, commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8):
+    (1) Erdős and Szekeres''s (1935) unconditional theorem Q(x) = (ζ(3/2)/ζ(3)) x^(1/2) + O(x^(1/3));
+    (2) Bateman and Grosswald''s (1958) unconditional theorem Q(x) = A x^(1/2) + B x^(1/3) + O(x^(1/6));
+    and (3) a conditional error-term improvement Q(x) = A x^(1/2) + B x^(1/3) + O(x^(1/6 - δ)) assuming
+    Mathlib''s `RiemannHypothesis` (`error_term_improvement_of_RH`), proved with explicit exponent 8/49
+    (δ = 1/294) via the conditional RH Mertens bound |M(n)| ≪ n^(3/5) and Bateman–Grosswald''s Möbius
+    decomposition Q(x) = ∑ μ(d) S(x/d⁶) (note: this proves the conditional exponent improvement for an
+    explicit δ = 1/294 rather than H.-Q. Liu''s sharper 121/860 + ε cited upstream, and takes `RiemannHypothesis`
+    as an explicit hypothesis).'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -42,19 +45,20 @@ sources:
   relationship: formalizes
   author_endorsement: n/a
   note: Proves Q(x) = A x^(1/2) + B x^(1/3) + O(x^(1/6)).
-- title: Zeta23 and PrimeNumberTheoremAnd analytic number theory modules
+- title: On the counting function of square-full numbers
   authors:
-  - Alex Kontorovich
-  - Terence Tao
-  - Anthropic PBC
-  type: repository
-  location: Adapted Zeta23/ and FromPNTPlus/ modules included in this repository
-  relationship: adapts
+  - A. Sankaranarayanan
+  - P. Akhilesh
+  id: arXiv:2609.02327
+  type: paper
+  location: arXiv:2609.02327 (2026), §1
+  relationship: background
   author_endorsement: not-contacted
-  note: Provides analytic zeta bounds used to derive the conditional RH Mertens bound for squarefree/powerful
-    error estimation.
+  note: Surveys conditional RH improvements on the 1/6 error exponent (including H.-Q. Liu's 121/860 +
+    ε); our conditional theorem `error_term_improvement_of_RH` derives the weaker explicit exponent 8/49
+    = 1/6 - 1/294 directly from the RH Mertens bound |M(n)| ≪ n^(3/5).
 completeness:
-  scope: complete
+  scope: partial
   note: Proves asymptotic_erdos_szekeres and asymptotic_bateman_grosswald unconditionally, and error_term_improvement_of_RH
     conditionally on Mathlib's RiemannHypothesis (matching FormalConjectures' conditional formal_proof
     link).
@@ -81,15 +85,17 @@ automation:
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
     formalization, with automated statement-fidelity and axiom checks.
 fidelity:
-  divergences: 'In FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean, error_term_improvement is
-    stated unconditionally, while our theorem error_term_improvement_of_RH takes (hRH : RiemannHypothesis)
-    as an explicit hypothesis (matching FormalConjectures'' conditional formal_proof attribute).'
+  divergences: 'Relative to FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean at commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8:
+    `asymptotic_erdos_szekeres` and `asymptotic_bateman_grosswald` match verbatim unconditionally; upstream
+    `error_term_improvement` is stated unconditionally while our theorem `error_term_improvement_of_RH`
+    adds an explicit `(hRH : RiemannHypothesis)` hypothesis (proving δ = 1/294 conditionally on RH).'
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
-    cleanly under Lean 4.35.0, and audited with #print axioms.'
+  notes: 'All three target theorems were checked against google-deepmind/formal-conjectures at commit
+    ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8, compiled cleanly under Lean 4.35.0, and audited with #print
+    axioms.'
 alignment:
   namespace: PowerfulNumbersDensity
   statements:
@@ -110,3 +116,19 @@ alignment:
     note: 'Explicitly takes (hRH : RiemannHypothesis).'
 acknowledgements: Built on Lean 4, Mathlib, problem statements from google-deepmind/formal-conjectures,
   and adapted analytic number theory infrastructure from PrimeNumberTheoremAnd and Zeta23 (Anthropic PBC).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/PowerfulNumbersDensity.lean
+  relationship: builds-on
+  note: 'Reproduces `Q`, `A`, `B`, `asymptotic_erdos_szekeres`, `asymptotic_bateman_grosswald`, and the
+    conclusion of `error_term_improvement` (with explicit `(hRH : RiemannHypothesis)` hypothesis) verbatim.'
+- id: https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjecturesForMathlib/Data/Nat/Full.lean
+  relationship: builds-on
+  note: Reproduces `Nat.Full` and `Nat.Powerful` verbatim.
+- id: https://github.com/anthropics/zeta-23-lean/tree/e1a4e6508154ea59f030480661590a9fe3018011
+  relationship: adapts
+  note: Adapts a subset of Anthropic PBC's zeta-23-lean (Apache-2.0, `Zeta23/`), ported to Lean v4.35.0
+    / Mathlib `56a005855ea1`, for analytic number theory, explicit-formula, and zeta-function infrastructure.
+- id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/6a380f0c4658c04a420a9eb00b1ed62a1e3fde01
+  relationship: adapts
+  note: Transitively adapts modules from PrimeNumberTheoremAnd (Apache-2.0, tag v4.32.2) included under
+    `Zeta23/FromPNTPlus/` via zeta-23-lean, preserving upstream file notices and commit provenance.
